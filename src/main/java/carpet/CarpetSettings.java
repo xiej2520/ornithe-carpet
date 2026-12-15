@@ -469,6 +469,12 @@ public class CarpetSettings {
     )
     public static boolean dimensionLoading = false;
 
+    @Rule(
+            desc = "Halve the delay of redstone repeaters upon a redstone ore",
+            categories = FEATURE
+    )
+    public static boolean repeaterHalfDelay = false;
+
     /*
        ____                                          _
       / ___|___  _ __ ___  _ __ ___   __ _ _ __   __| |

@@ -99,6 +99,7 @@
     "rule.railPowerLimit.PoweredRailBlockMixin",
     "rule.relaxedBlockPlacement.FenceGateBlockMixin",
     "rule.relaxedBlockPlacement.PumpkinBlockMixin",
+    "rule.repeaterHalfDelay.DiodeBlockMixin",
     "rule.spawnChunksSize.ServerChunkCacheMixin",
     "rule.spawnChunksSize.WorldMixin",
     "rule.tileTickLimit.ServerWorldMixin",
