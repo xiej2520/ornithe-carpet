@@ -475,6 +475,14 @@ public class CarpetSettings {
     )
     public static boolean repeaterHalfDelay = false;
 
+
+    @Rule(
+            desc = "Init the CrashReport class to avoid crash by crash report.",
+            extra = "Enabled by default.",
+            categories = BUGFIX
+    )
+    public static boolean crashReportFix = true;
+
     /*
        ____                                          _
       / ___|___  _ __ ___  _ __ ___   __ _ _ __   __| |
