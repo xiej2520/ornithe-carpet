@@ -475,6 +475,17 @@ public class CarpetSettings {
     )
     public static boolean repeaterHalfDelay = false;
 
+    @Rule(
+            desc = "Fixes updates suppression causing server crashes.",
+            categories = FEATURE
+    )
+    public static boolean updateSuppressionCrashFix = false;
+
+    @Rule(
+            desc = "Replace player triggered update suppression stack trace with single line error message.",
+            categories = FEATURE
+    )
+    public static boolean updateSuppressionStackTrace = true;
 
     @Rule(
             desc = "Init the CrashReport class to avoid crash by crash report.",
