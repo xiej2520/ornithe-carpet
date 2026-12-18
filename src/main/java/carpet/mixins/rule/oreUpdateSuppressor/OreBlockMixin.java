@@ -1,6 +1,7 @@
 package carpet.mixins.rule.oreUpdateSuppressor;
 
 import carpet.CarpetSettings;
+import carpet.helpers.ThrowableSuppression;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.OreBlock;
@@ -21,7 +22,14 @@ public abstract class OreBlockMixin extends Block {
     @SuppressWarnings("deprecation")
     @Override
     public void neighborChanged(BlockState state, World world, BlockPos pos, Block neighborBlock, BlockPos neighborPos) {
-        if (CarpetSettings.oreUpdateSuppressor && this == Blocks.EMERALD_ORE && world.hasNeighborSignal(pos))
-            throw new ClassCastException("Carpet-simulated update suppression");
+        if (!CarpetSettings.oreUpdateSuppressor.equals("false") && this == Blocks.EMERALD_ORE && world.hasNeighborSignal(pos)) {
+            switch (CarpetSettings.oreUpdateSuppressor) {
+                case "true":
+                case "StackOverflowError":
+                    throw new ThrowableSuppression.StackOverflowSuppression("Carpet-simulated update suppression", world, pos);
+                case "ClassCastException":
+                    throw new ThrowableSuppression.ClassCastSuppression("Carpet-simulated update suppression", world, pos);
+            }
+        }
     }
 }

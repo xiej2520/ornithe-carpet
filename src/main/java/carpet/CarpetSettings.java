@@ -292,9 +292,13 @@ public class CarpetSettings {
     @Rule(desc = "/tp will teleport the players across dimensions", categories = CREATIVE)
     public static boolean tpAcrossDimensions = false;
 
-    @Rule(desc = "Emerald ore receiving power throws an exception on update",
-            categories = CREATIVE)
-    public static boolean oreUpdateSuppressor = false;
+    @Rule(
+            desc = "Powered emerald ore throws an exception on block update",
+            categories = CREATIVE,
+            strict = true,
+            options = {"false", "true", "StackOverflowError", "ClassCastException"}
+    )
+    public static String oreUpdateSuppressor = "false";
 
     @Rule(
             desc = "Players can flip and rotate blocks when holding cactus",
